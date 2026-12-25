@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX DETAILING — Студия премиального автодетейлинга</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0C0E;
+      color: #F8FAFC;
+    }
+    .glass-card {
+      background: #14161A;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .accent-glow {
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-500 selection:text-white">
+
+  <!-- Шапка -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#0B0C0E]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-red-500 flex items-center justify-center font-extrabold text-white text-sm tracking-tighter">
+          AX
+        </span>
+        <span class="font-extrabold text-lg tracking-wider uppercase">
+          APEX <span class="text-red-500">DETAILING</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#calculator" class="hover:text-white transition">Калькулятор</a>
+        <a href="#benefits" class="hover:text-white transition">Преимущества</a>
+        <a href="#reviews" class="hover:text-white transition">Отзывы</a>
+        <a href="#contacts" class="hover:text-white transition">Контакты</a>
+      </nav>
+
+      <button onclick="openBookingModal(false)" class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+        Записаться в бокс
+      </button>
+    </div>
+  </header>
+
+  <!-- Первый экран (Hero) -->
+  <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          Охраняемый бокс • Гарантия на пленку 5 лет
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+          Зеркальный блеск и <span class="text-red-500">бронезащита</span> вашего автомобиля
+        </h1>
+
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+          Восстановительная полировка, керамические составы, оклейка зон риска полиуретаном и глубокая химчистка салона с фотоотчетом каждого этапа.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="#calculator" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3.5 rounded-xl text-center transition accent-glow">
+            Рассчитать стоимость
+          </a>
+          <button onclick="openBookingModal(false)" class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-6 py-3.5 rounded-xl text-center transition cursor-pointer">
+            Консультация мастера
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10">
+          <div>
+            <div class="text-2xl font-extrabold text-white">7+ лет</div>
+            <div class="text-xs text-zinc-400 mt-1">Опыт мастеров</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-white">1 400+</div>
+            <div class="text-xs text-zinc-400 mt-1">Авто защищено</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-red-500">-10%</div>
+            <div class="text-xs text-zinc-400 mt-1">На комплекс услуг</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 aspect-[4/3] relative">
+          <img
+            src="https://unsplash.com"
+            alt="Черный спортивный автомобиль после детейлинга"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C0E] via-transparent to-transparent opacity-70"></div>
+          <div class="absolute bottom-4 left-4 right-4 glass-card p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <div class="text-xs text-zinc-400">Комплекс «Максимальная защита»</div>
+              <div class="text-sm font-bold text-white mt-0.5">Полировка + Керамика 9H + Зоны риска</div>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold">
+              от 28 000 ₽
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Калькулятор стоимости -->
+  <section id="calculator" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0F1115] border-y border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-10">
+        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">Онлайн-расчет</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Калькулятор стоимости детейлинга</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">
+          Выберите класс автомобиля и нужные процедуры — система автоматически рассчитает цену и применит скидку 10% при выборе от 2-х услуг.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-start">
+        <!-- Левая колонка: параметры -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Шаг 1: Класс авто -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl">
+            <h3 class="text-base font-bold mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-bold">1</span>
+              Выберите класс автомобиля
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="car-classes">
+              <button type="button" data-multiplier="1" data-name="Седан / Купе" class="car-btn active text-left p-4 rounded-xl border border-red-500 bg-red-500/10 transition cursor-pointer">
+                <div class="font-bold text-sm text-white">Седан / Купе</div>
+                <div class="text-xs text-zinc-400 mt-1">BMW 3, Camry, Audi A4</div>
+              </button>
+              <button type="button" data-multiplier="1.2" data-name="Кроссовер" class="car-btn text-left p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 transition cursor-pointer">
+                <div class="font-bold text-sm text-white">Кроссовер</div>
+                <div class="text-xs text-zinc-400 mt-1">BMW X5, Tiguan, Geely Monjaro</div>
+              </button>
+              <button type="button" data-multiplier="1.4" data-name="Внедорожник / Микроавтобус" class="car-btn text-left p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 transition cursor-pointer">
+                <div class="font-bold text-sm text-white">Внедорожник</div>
+                <div class="text-xs text-zinc-400 mt-1">Land Cruiser, Tahoe, V-Class</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Шаг 2: Услуги -->
+          <div class="glass-card p-5 sm:p-6 rounded-2xl">
+            <h3 class="text-base font-bold mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-bold">2</span>
+              Отметьте нужные услуги
+            </h3>
+            <div class="space-y-3" id="services-list">
+              <label class="service-item flex items-center justify-between p-4 rounded-xl border border-red-500/50 bg-red-500/5 cursor-pointer transition">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" checked data-base-price="14000" data-title="Восстановительная полировка кузова" class="service-checkbox mt-1 w-4 h-4 accent-red-500 rounded" />
+                  <div>
+                    <div class="font-semibold text-sm text-white">Восстановительная полировка кузова</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Удаление до 95% царапин, голограмм и матовости лака</div>
+                  </div>
+                </div>
+                <div class="font-bold text-sm text-white whitespace-nowrap ml-3 service-price-label">14 000 ₽</div>
+              </label>
+
+              <label class="service-item flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 cursor-pointer transition">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" data-base-price="16000" data-title="Керамическое покрытие 9H (2 слоя)" class="service-checkbox mt-1 w-4 h-4 accent-red-500 rounded" />
+                  <div>
+                    <div class="font-semibold text-sm text-white">Керамическое покрытие 9H (2 слоя)</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Глубокий цвет, мощный гидрофобный эффект и защита от реагентов</div>
+                  </div>
+                </div>
+                <div class="font-bold text-sm text-white whitespace-nowrap ml-3 service-price-label">16 000 ₽</div>
+              </label>
+
+              <label class="service-item flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 cursor-pointer transition">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" data-base-price="32000" data-title="Оклейка зон риска бронепленкой" class="service-checkbox mt-1 w-4 h-4 accent-red-500 rounded" />
+                  <div>
+                    <div class="font-semibold text-sm text-white">Оклейка зон риска бронепленкой</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Бампер, капот, фары, крылья, стойки и зоны под ручками</div>
+                  </div>
+                </div>
+                <div class="font-bold text-sm text-white whitespace-nowrap ml-3 service-price-label">32 000 ₽</div>
+              </label>
+
+              <label class="service-item flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 cursor-pointer transition">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" data-base-price="11000" data-title="Детейлинг-химчистка салона" class="service-checkbox mt-1 w-4 h-4 accent-red-500 rounded" />
+                  <div>
+                    <div class="font-semibold text-sm text-white">Детейлинг-химчистка салона</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Деликатная очистка кожи, алькантары, потолка и озонация</div>
+                  </div>
+                </div>
+                <div class="font-bold text-sm text-white whitespace-nowrap ml-3 service-price-label">11 000 ₽</div>
+              </label>
+
+              <label class="service-item flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/[0.02] hover:border-white/25 cursor-pointer transition">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" data-base-price="3500" data-title="Антидождь на все стекла" class="service-checkbox mt-1 w-4 h-4 accent-red-500 rounded" />
+                  <div>
+                    <div class="font-semibold text-sm text-white">Антидождь на все стекла</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Идеальная обзорность в ливень на скорости от 60 км/ч</div>
+                  </div>
+                </div>
+                <div class="font-bold text-sm text-white whitespace-nowrap ml-3 service-price-label">3 500 ₽</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: итог -->
+        <div class="glass-card p-6 rounded-2xl sticky top-24 border-red-500/20">
+          <div class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Ваш расчет</div>
+          <div class="text-lg font-bold text-white mt-1" id="summary-car">Седан / Купе</div>
+
+          <div class="my-5 pt-4 border-t border-white/10 space-y-2 text-sm" id="summary-services">
+            <!-- Заполняется скриптом -->
+          </div>
+
+          <div id="discount-badge" class="hidden mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+            Применена скидка 10% за комплекс от 2-х услуг!
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-baseline justify-between mb-6">
+            <span class="text-sm text-zinc-400">Итоговая стоимость:</span>
+            <div class="text-right">
+              <div id="old-price" class="text-xs text-zinc-500 line-through hidden">0 ₽</div>
+              <div id="total-price" class="text-3xl font-extrabold text-white">14 000 ₽</div>
+            </div>
+          </div>
+
+          <button onclick="openBookingModal(true)" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3.5 px-5 rounded-xl transition accent-glow cursor-pointer">
+            Зафиксировать цену
+          </button>
+          <p class="text-[11px] text-zinc-500 text-center mt-3">
+            Оплата только после осмотра и приемки автомобиля
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества (векторные SVG-иконки) -->
+  <section id="benefits" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">Стандарты работы</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Почему нам доверяют премиальные авто</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Официальная гарантия 5 лет</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Используем только оригинальный полиуретан Llumar и SunTek. Выдаем гарантийный сертификат на работы и материалы.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Фотоотчет каждого этапа</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Отправляем подробные фото и видео замеров толщиномером и процесса работы в мессенджер, пока автомобиль в боксе.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Охраняемая территория 24/7</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Закрытый сухой бокс с климат-контролем, видеонаблюдением и круглосуточной охраной — машина в полной безопасности.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0F1115] border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-red-500 text-xs font-bold uppercase tracking-widest">Отзывы клиентов</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">Что говорят автовладельцы</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 gap-1 mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              «Загонял новый Geely Monjaro на оклейку зон риска и керамику. Сделали идеально — стыков пленки вообще не видно, даже на сложных изгибах бампера. Отдельное спасибо за видеоотчеты».
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <div class="font-bold text-sm text-white">Максим В.</div>
+            <div class="text-xs text-zinc-400">Geely Monjaro • Оклейка + Керамика</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 gap-1 mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              «Черный кузов после двух лет моек был весь в паутинке. Сделали восстановительную полировку и антидождь — машина горит как из автосалона, цена совпала с расчетом в калькуляторе».
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <div class="font-bold text-sm text-white">Артем Соколов</div>
+            <div class="text-xs text-zinc-400">BMW 5 Series • Полировка кузова</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-400 gap-1 mb-4">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              «Делала полную химчистку светлого кожаного салона перед продажей авто. Убрали даже старые пятна от кофе и запах, кожа стала матовой, как новая. Очень аккуратные мастера».
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <div class="font-bold text-sm text-white">Екатерина Л.</div>
+            <div class="text-xs text-zinc-400">Audi Q5 • Детейлинг-химчистка</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer id="contacts" class="py-12 px-4 sm:px-6 border-t border-white/10 text-sm text-zinc-400">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-8">
+      <div>
+        <div class="font-extrabold text-white text-base tracking-wider uppercase mb-2">
+          APEX <span class="text-red-500">DETAILING</span>
+        </div>
+        <p class="text-xs text-zinc-500 leading-relaxed">
+          Профессиональный уход и защита кузова и салона вашего автомобиля. Работаем по предварительной записи.
+        </p>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-2">Адрес и график</div>
+        <p class="text-xs leading-relaxed">г. Москва, ул. Автозаводская, д. 23, корп. 4</p>
+        <p class="text-xs mt-1">Ежедневно с 10:00 до 21:00</p>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-2">Связаться с нами</div>
+        <p class="text-xs font-semibold text-white">+7 (495) 789-42-15</p>
+        <p class="text-xs mt-1 text-zinc-500">WhatsApp / Telegram / Звонки</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно записи -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-2xl p-6 relative border-white/15">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white cursor-pointer">
+        ✕
+      </button>
+
+      <div id="booking-form-content">
+        <h3 class="text-xl font-extrabold text-white">Запись в студию</h3>
+        <p class="text-xs text-zinc-400 mt-1">Мастер свяжется в течение 10 минут и подберет удобное время</p>
+
+        <div id="modal-calc-preview" class="hidden mt-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs space-y-1">
+          <div class="font-bold text-red-400">Выбранный расчет:</div>
+          <div id="modal-calc-details" class="text-zinc-300"></div>
+        </div>
+
+        <form onsubmit="submitBooking(event)" class="mt-5 space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Ваше имя</label>
+            <input type="text" required placeholder="Александр" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Телефон для связи</label>
+            <input type="tel" required placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1">Марка и модель авто</label>
+            <input type="text" placeholder="Например: BMW X5" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-red-500" />
+          </div>
+          <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl transition mt-2 cursor-pointer">
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+
+      <div id="booking-success-content" class="hidden text-center py-6">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-xl font-bold">
+          ✓
+        </div>
+        <h4 class="text-lg font-extrabold text-white">Заявка принята!</h4>
+        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+          Мы зафиксировали ваши условия. Старший мастер свяжется с вами в ближайшее время.
+        </p>
+        <button onclick="closeBookingModal()" class="mt-6 bg-white/10 hover:bg-white/15 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition cursor-pointer">
+          Вернуться на сайт
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentMultiplier = 1;
+    let currentCarName = 'Седан / Купе';
+    let lastCalculatedSummary = '';
+
+    const carButtons = document.querySelectorAll('.car-btn');
+    const checkboxes = document.querySelectorAll('.service-checkbox');
+
+    function formatPrice(num) {
+      return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function recalculate() {
+      let rawSum = 0;
+      let selectedCount = 0;
+      const summaryContainer = document.getElementById('summary-services');
+      summaryContainer.innerHTML = '';
+
+      checkboxes.forEach((cb) => {
+        const base = Number(cb.dataset.basePrice);
+        const itemPrice = Math.round((base * currentMultiplier) / 100) * 100;
+        const label = cb.closest('.service-item');
+        label.querySelector('.service-price-label').textContent = formatPrice(itemPrice);
+
+        if (cb.checked) {
+          label.classList.add('border-red-500/50', 'bg-red-500/5');
+          label.classList.remove('border-white/10', 'bg-white/[0.02]');
+          rawSum += itemPrice;
+          selectedCount++;
+
+          const row = document.createElement('div');
+          row.className = 'flex justify-between gap-2 text-xs';
+          row.innerHTML = `<span class="text-zinc-300">${cb.dataset.title}</span><span class="text-white font-semibold whitespace-nowrap">${formatPrice(itemPrice)}</span>`;
+          summaryContainer.appendChild(row);
+        } else {
+          label.classList.remove('border-red-500/50', 'bg-red-500/5');
+          label.classList.add('border-white/10', 'bg-white/[0.02]');
+        }
+      });
+
+      if (selectedCount === 0) {
+        summaryContainer.innerHTML = '<div class="text-xs text-zinc-500">Выберите хотя бы одну услугу слева</div>';
+      }
+
+      const discountBadge = document.getElementById('discount-badge');
+      const oldPriceEl = document.getElementById('old-price');
+      const totalPriceEl = document.getElementById('total-price');
+
+      let finalSum = rawSum;
+      if (selectedCount >= 2) {
+        finalSum = Math.round((rawSum * 0.9) / 100) * 100;
+        discountBadge.classList.remove('hidden');
+        oldPriceEl.textContent = formatPrice(rawSum);
+        oldPriceEl.classList.remove('hidden');
+      } else {
+        discountBadge.classList.add('hidden');
+        oldPriceEl.classList.add('hidden');
+      }
+
+      totalPriceEl.textContent = formatPrice(finalSum);
+      lastCalculatedSummary = `${currentCarName} • Услуг: ${selectedCount} • Итого: ${formatPrice(finalSum)}`;
+    }
+
+    carButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        carButtons.forEach((b) => {
+          b.classList.remove('border-red-500', 'bg-red-500/10');
+          b.classList.add('border-white/10', 'bg-white/[0.02]');
+        });
+        btn.classList.add('border-red-500', 'bg-red-500/10');
+        btn.classList.remove('border-white/10', 'bg-white/[0.02]');
+
+        currentMultiplier = Number(btn.dataset.multiplier);
+        currentCarName = btn.dataset.name;
+        document.getElementById('summary-car').textContent = currentCarName;
+        recalculate();
+      });
+    });
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', recalculate));
+
+    function openBookingModal(fromCalc) {
+      const modal = document.getElementById('booking-modal');
+      const preview = document.getElementById('modal-calc-preview');
+      const details = document.getElementById('modal-calc-details');
+
+      document.getElementById('booking-form-content').classList.remove('hidden');
+      document.getElementById('booking-success-content').classList.add('hidden');
+
+      if (fromCalc) {
+        preview.classList.remove('hidden');
+        details.textContent = lastCalculatedSummary;
+      } else {
+        preview.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('booking-form-content').classList.add('hidden');
+      document.getElementById('booking-success-content').classList.remove('hidden');
+    }
+
+    recalculate();
+  </script>
+</body>
+</html>
